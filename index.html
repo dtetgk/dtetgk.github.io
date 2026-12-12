@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="screen-orientation" content="landscape">
+<meta name="x5-orientation" content="landscape">
+<title>土豆史诗 · POTATO EPIC</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/skin-paper.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/esports.css">
+<link rel="stylesheet" href="css/market.css">
+<link rel="stylesheet" href="css/random.css">
+<link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+<!-- 竖屏旋转提示（仅触摸设备竖屏时显示） -->
+<div id="rotate-hint" class="rotate-hint">
+  <div class="rotate-icon">▭</div>
+  <div class="rotate-title">请横屏游玩</div>
+  <div class="rotate-sub">ROTATE YOUR DEVICE TO LANDSCAPE</div>
+  <div class="rotate-demo"><div class="rotate-phone"></div><div class="rotate-arrow">↻</div></div>
+</div>
+<div id="app">
+
+  <!-- ============ 加载界面 ============ -->
+  <section id="loading-screen" class="screen active">
+    <div class="load-grid"></div>
+    <div class="load-corner tl"></div><div class="load-corner tr"></div>
+    <div class="load-corner bl"></div><div class="load-corner br"></div>
+    <div class="load-side-text left">土豆史诗 · 正在生成物资中</div>
+    <div class="load-side-text right">POTATO EPIC // VOXEL SHOOTER</div>
+    <div class="load-center">
+      <div class="load-logo">
+        <img src="assets/images/logo.png" alt="土豆史诗">
+      </div>
+      <div class="load-crosshair"><span></span><i></i></div>
+    </div>
+    <div class="load-bottom">
+      <div class="load-bar-wrap">
+        <div class="load-bar"><div class="load-bar-fill" id="load-fill"></div></div>
+        <div class="load-bar-ticks"></div>
+      </div>
+      <div class="load-info">
+        <div class="load-pct"><span id="load-pct">0</span>%</div>
+        <div class="load-status">
+          <div class="load-status-line" id="load-status">正在生成物资中...</div>
+          <div class="load-sub">BUILD 2026.23 · SYS · READY</div>
+          <div class="load-sub">PVP · LVL 1 · RANKED</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主菜单（暗色电竞） ============ -->
+  <section id="menu-screen" class="screen nx-menu nx-screen">
+    <div class="nx-floor"></div>
+    <div class="nx-glow"></div>
+    <div class="nx-cube c1"></div><div class="nx-cube c2"></div><div class="nx-cube c3"></div>
+    <div class="nx-cube c4"></div><div class="nx-cube c5"></div><div class="nx-cube c6"></div>
+    <div class="nx-vline" style="left:26%"></div><div class="nx-vline" style="left:70%"></div>
+
+    <div class="nx-layout">
+      <!-- 左侧信息栏 -->
+      <aside class="nx-col">
+        <div class="nx-logo-card">
+          <div class="nx-logo-cn">土豆史诗</div>
+          <div class="nx-logo-en">POTATO EPIC</div>
+          <div class="nx-logo-sub">VOXEL SHOOTER · 2026</div>
+          <div class="nx-logo-mark"><span></span></div>
+        </div>
+        <div class="nx-mapline" data-action="openmodes">
+          <span>墨染 · 三清</span><small>经典地图</small>
+          <span class="nx-mapline-arrow">›</span>
+        </div>
+        <button class="nx-side-btn orange" data-action="feedback">
+          <span class="nx-ico">!</span><span><b>反馈 BUG</b><small>发现并新，反馈给开发者</small></span>
+        </button>
+        <button class="nx-side-btn dark" data-action="report">
+          <span class="nx-ico">⚑</span><span><b>举报外挂</b><small>发现外挂，后台封号</small></span>
+        </button>
+        <div class="nx-user-card" data-action="account">
+          <div class="nx-user-av"></div>
+          <div class="nx-user-info"><b>bili_3620081958</b><small>个人主页 · 战神段位</small></div>
+          <span class="nx-user-badge">石头</span>
+        </div>
+      </aside>
+
+      <!-- 中间角色 -->
+      <div class="nx-col nx-hero-col">
+        <div class="nx-hero-stage">
+          <div class="nx-hero-ring"></div>
+          <img src="assets/images/hero.png" class="nx-hero-img" alt="角色">
+        </div>
+        <button class="nx-hero-tip" data-action="wardrobe">点人物 · 衣柜换装</button>
+      </div>
+
+      <!-- 右侧模式 -->
+      <div class="nx-col">
+        <div class="nx-modes">
+          <button class="nx-mode duel wide tall" data-action="play" data-mode="duel">
+            <span class="nx-deco">⚔</span>
+            <span class="nx-mode-top">01 / DUEL <span class="nx-ribbon">1V1 · 2V2</span></span>
+            <span class="nx-mode-cn">对 枪</span>
+            <span class="nx-mode-meta">快速对决 · 石头推荐</span>
+            <span class="nx-go">GO ›</span>
+          </button>
+          <button class="nx-mode rank" data-action="openmatch"><span class="nx-mode-top">RANKED</span><span class="nx-mode-cn">排位</span><span class="nx-go">GO ›</span></button>
+          <button class="nx-mode match" data-action="openmatch"><span class="nx-mode-top">MATCH</span><span class="nx-mode-cn">匹配</span><span class="nx-go">GO ›</span></button>
+          <button class="nx-mode extract wide" data-action="play" data-mode="extract">
+            <span class="nx-deco">⬡</span><span class="nx-mode-top">03 / EXTRACT</span><span class="nx-mode-cn">搜 打 撤</span>
+            <span class="nx-mode-meta">搜集物资 · 生存撤离</span><span class="nx-go">60 ›</span>
+          </button>
+          <button class="nx-mode team wide" data-action="opensquad">
+            <span class="nx-deco">5V5</span><span class="nx-mode-top">05 / TEAM</span><span class="nx-mode-cn">5V5 合集</span>
+            <span class="nx-mode-meta">团队竞技 · 热区争夺</span><span class="nx-go">GO ›</span>
+          </button>
+          <button class="nx-mode bomb" data-action="openbomb"><span class="nx-mode-top">DEFUSE</span><span class="nx-mode-cn">爆破</span><span class="nx-go">60 ›</span></button>
+          <button class="nx-mode train" data-action="openmodes"><span class="nx-mode-top">06 / TRAINING</span><span class="nx-mode-cn">训练</span><span class="nx-go">GO ›</span></button>
+          <button class="nx-mode squad" data-action="opensquad"><span class="nx-mode-top">07 / SQUAD</span><span class="nx-mode-cn">组队</span><span class="nx-go">GO ›</span></button>
+          <button class="nx-mode wardrobe wide" data-action="wardrobe">
+            <span class="nx-deco">✦</span><span class="nx-mode-top">08 / WARDROBE</span><span class="nx-mode-cn">衣 柜</span>
+            <span class="nx-mode-meta">皮肤 · 枪皮 · 披风 · 装饰</span><span class="nx-go">60 ›</span>
+          </button>
+          <button class="nx-mode market wide" data-action="market">
+            <span class="nx-deco">■</span><span class="nx-mode-top">09 / BLACK MARKET</span><span class="nx-mode-cn">黑 市</span>
+            <span class="nx-mode-meta">天梯 · 对战 · 准星设置</span><span class="nx-go">GO ›</span>
+          </button>
+          <button class="nx-mode random" data-action="randomroll">
+            <span class="nx-mode-top">10 / RANDOM</span><span class="nx-mode-cn">随 机</span><span class="nx-go">ROLL ›</span>
+          </button>
+          <button class="nx-mode random wide" data-action="randommatch">
+            <span class="nx-deco">⚔</span><span class="nx-mode-top">11 / QUICK MATCH</span><span class="nx-mode-cn">随机匹配</span>
+            <span class="nx-mode-meta">随机模式 · 随机对手 · 即刻开战</span><span class="nx-go">GO ›</span>
+          </button>
+        </div>
+
+        <div class="nx-fnbar">
+          <button class="nx-fn hot2" data-action="randomroll">🎲 随机</button>
+          <button class="nx-fn hot2" data-action="randommatch">⚔ 匹配</button>
+          <button class="nx-fn hot" data-action="market">黑市</button>
+          <button class="nx-fn hot" data-action="loadout">装备</button>
+          <button class="nx-fn" data-action="stash">仓库</button>
+          <button class="nx-fn" data-action="gunsmith">改枪</button>
+          <button class="nx-fn" data-action="shop">商店</button>
+          <button class="nx-fn" data-action="gacha">抽奖</button>
+          <button class="nx-fn" data-action="tasks">任务</button>
+          <button class="nx-fn" data-action="account">战绩</button>
+          <button class="nx-fn" data-action="exstats">统计</button>
+          <button class="nx-fn" data-action="tech">科技</button>
+        </div>
+        <div class="map-select" style="display:none">
+          <div class="map-select-head"><span>选择地图</span><small>MAP SELECT</small></div>
+          <div class="map-options" id="map-options"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nx-bottom">
+      <span class="nx-sign">POTATO EPIC · VOXEL SHOOTER · 2026</span>
+      <button class="nx-tool" data-action="signin">签到</button>
+      <span class="nx-tool coin"><i>◉</i><b data-money>4081</b></span>
+      <button class="nx-tool" data-action="fullscreen">⛶ 全屏</button>
+      <button class="nx-tool" data-action="theme">◧ 风格</button>
+      <button class="nx-tool" data-action="settingscenter">⚙ 设置</button>
+    </div>
+  </section>
+
+  <!-- ============ 黑市大厅（对战 / 设置） ============ -->
+  <section id="market-screen" class="screen nx-screen mk-screen">
+    <div class="mk-scene"></div>
+    <div class="mk-head">
+      <span class="mk-badge">■</span>
+      <span class="mk-title">黑市 <small>BLACK MARKET</small></span>
+      <span class="mk-clock" id="mk-clock">17:17 / 17:17</span>
+      <span class="mk-spacer"></span>
+      <button class="mk-head-btn" data-action="loadout">装备 ›</button>
+      <button class="mk-close" data-action="back">×</button>
+    </div>
+    <div class="mk-body">
+      <aside class="mk-side">
+        <button class="mk-side-btn active" data-mkside="vs"><span class="mk-si">▥</span>对战</button>
+        <button class="mk-side-btn" data-mkside="set"><span class="mk-si">⚙</span>设置</button>
+      </aside>
+      <div class="mk-main">
+        <!-- 对战页 -->
+        <div class="mk-page active" id="mk-page-vs">
+          <div class="mk-vs-wrap">
+            <div class="mk-vs-info">
+              <h3>天梯赛 <span>· 1V1</span></h3>
+              <ul class="mk-vs-rules">
+                <li>五局：每局随机一把枪，开局抽好</li>
+                <li>先赢三局胜，但要把打满五局</li>
+                <li>比分决定加多少，赢的越多加的越多</li>
+                <li>低段位多加少扣，高段位相反</li>
+                <li>和对手连平，两把都确认才计分</li>
+              </ul>
+              <div class="mk-rank-label">当前石头 <b id="mk-rank-num">102</b> 分 · 差 198 分升金</div>
+              <div class="mk-rankbar" id="mk-rankbar"></div>
+            </div>
+            <div class="mk-modes">
+              <button class="mk-mode m1" data-mkmode="rank"><span><b>天梯 1V1</b><small>同段位优先 · 五局三胜 · 计分</small></span><span class="mk-arrow">›</span></button>
+              <button class="mk-mode m2" data-mkmode="2v2"><span><b>2V2 组队</b><small>可能随机匹配队友 · 计分</small></span><span class="mk-arrow">›</span></button>
+              <button class="mk-mode m3" data-mkmode="tour"><span><b>8 人淘汰赛</b><small>每局随机一把枪 · 输了淘汰</small></span><span class="mk-arrow">›</span></button>
+              <button class="mk-mode m4" data-mkmode="bot"><span><b>人机战棋</b><small>电脑随机 vs · 不计分</small></span><span class="mk-arrow">›</span></button>
+              <button class="mk-mode m5" data-mkmode="custom"><span><b>自定义房间</b><small>房间码 · 好友约战 · 不计分</small></span><span class="mk-arrow">›</span></button>
+            </div>
+          </div>
+        </div>
+        <!-- 设置页 -->
+        <div class="mk-page" id="mk-page-set">
+          <div class="mk-set-tabs">
+            <button class="mk-set-tab active" data-mktab="cross">准星</button>
+            <button class="mk-set-tab" data-mktab="general">通用</button>
+            <button class="mk-set-tab" data-mktab="assist">辅助</button>
+          </div>
+          <div class="mk-set-wrap">
+            <div class="mk-set-list" id="mk-set-list"></div>
+            <div class="mk-set-right" id="mk-set-right"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOADOUT 装备准备 ============ -->
+  <section id="loadout-screen" class="screen nx-screen mk-screen">
+    <div class="mk-scene"></div>
+    <div class="lo-head">
+      <div class="lo-logo">LOADOUT<small>装备</small></div>
+      <div class="lo-headcn">装备<small>天梯 · 统一装备 · 只能查看</small></div>
+    </div>
+    <div class="lo-body">
+      <div class="lo-col">
+        <div class="lo-col-head"><i></i>武器栏</div>
+        <div class="lo-items" id="lo-items"></div>
+      </div>
+      <div class="lo-col lo-center" id="lo-center"></div>
+      <div class="lo-col">
+        <div class="lo-col-head"><i></i>属性</div>
+        <div class="lo-props" id="lo-props"></div>
+      </div>
+    </div>
+    <button class="lo-back" data-action="back">‹ 返回 · B</button>
+  </section>
+
+  <!-- ============ 随机玩法弹窗 ============ -->
+  <div id="random-modal" class="modal">
+    <div class="modal-box rnd-box">
+      <div class="rnd-head">
+        <span class="rnd-mark">🎲</span>
+        <h3>随机玩法 <small>RANDOM</small></h3>
+        <span class="rnd-spacer"></span>
+        <button class="rnd-close" data-action="randomclose">✕</button>
+      </div>
+      <div class="rnd-panel">
+        <div class="rnd-tabs">
+          <button class="rnd-tab active" data-rndtab="roll">随机模式</button>
+          <button class="rnd-tab" data-rndtab="match">随机匹配</button>
+        </div>
+        <!-- 抽选面板 -->
+        <div id="rand-roll-panel" style="display:flex">
+          <div class="rnd-roll-title" id="rand-roll-title">正在随机抽取玩法</div>
+          <div class="rnd-roll-stage">
+            <div class="rnd-roll-name" id="rand-roll-name">?</div>
+            <div class="rnd-roll-sub" id="rand-roll-sub">准备抽取</div>
+          </div>
+          <div class="rand-result" id="rand-result"></div>
+          <button class="rnd-go" id="rand-go" data-action="randgo">进入对局 ›</button>
+        </div>
+        <!-- 匹配面板 -->
+        <div id="rand-match-panel" style="display:none">
+          <canvas class="rand-radar" id="rand-radar" width="150" height="150"></canvas>
+          <div class="rand-match-status" id="rand-match-status">正在搜索在线玩家…</div>
+          <div class="rand-match-track"><div id="rand-match-bar"></div></div>
+          <div class="rand-result" id="rand-match-result"></div>
+          <button class="rnd-go" id="rand-match-go" data-action="randgo">开始对局 ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 账号中心（战绩 / 账号） ============ -->
+  <section id="account-screen" class="screen nx-screen">
+    <div class="nx-floor"></div><div class="nx-glow"></div>
+    <div class="nx-cube c1"></div><div class="nx-cube c3"></div><div class="nx-cube c4"></div>
+    <div class="ac-layout">
+      <div class="ac-left">
+        <div class="ac-profile">
+          <div class="ac-profile-head"><span class="dot"></span>PROFILE</div>
+          <div class="ac-profile-avatar" id="ac-avatar"></div>
+          <div class="ac-profile-name">bili_3620081958</div>
+          <div class="ac-profile-bili">B站: bili_3620081958</div>
+          <div class="ac-profile-tags">
+            <span>石头</span><span class="purple">搜打撤 Lv.1</span>
+            <span class="g">✓ 关注</span><span>× 三连</span>
+          </div>
+          <div class="ac-profile-days">来了 <b>42</b> 天</div>
+        </div>
+        <div class="ac-hero"><img src="assets/images/hero.png" alt="角色"></div>
+        <button class="ac-back" data-action="back">‹ 返回</button>
+      </div>
+      <div class="ac-right">
+        <div class="ac-tabs">
+          <button class="ac-tab active" data-actab="stats">STATS <small>战绩</small></button>
+          <button class="ac-tab" data-actab="account">ACCOUNT <small>账号</small></button>
+        </div>
+        <div class="ac-filters" id="ac-filters">
+          <button class="ac-filter active" data-acfilter="all">全部</button>
+          <button class="ac-filter" data-acfilter="duel">对枪</button>
+          <button class="ac-filter" data-acfilter="5v5">5V5</button>
+          <button class="ac-filter" data-acfilter="bomb">爆破</button>
+          <button class="ac-filter" data-acfilter="extract">搜打撤</button>
+        </div>
+        <div class="ac-panel" id="ac-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 设置中心（分类导航） ============ -->
+  <section id="settings-center-screen" class="screen nx-screen">
+    <div class="nx-floor"></div><div class="nx-glow"></div>
+    <div class="stc-layout">
+      <aside class="stc-side">
+        <div class="stc-side-head"><small>SETTINGS</small>设置</div>
+        <div class="stc-nav" id="stc-nav"></div>
+        <button class="stc-done" data-action="back">完成</button>
+      </aside>
+      <div class="stc-main">
+        <div class="stc-title" id="stc-title">灵敏度 <small>改动立即生效</small></div>
+        <div class="stc-device" id="stc-device">
+          <button class="stc-dev" data-dev="mouse">鼠标</button>
+          <button class="stc-dev active" data-dev="touch">触屏 <small>左右</small></button>
+          <button class="stc-dev" data-dev="pad">手柄</button>
+        </div>
+        <div class="stc-content" id="stc-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 爆破 · 匹配房间 ============ -->
+  <section id="bomb-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="bm-topbar">
+      <div class="bm-brand">
+        <span class="bm-logo">BOMB</span><span class="bm-svs">SVS</span>
+        <span class="bm-cn">爆破</span>
+        <span class="bm-tagline">竹海基地 · 纯匹配 · 不计天赋分</span>
+      </div>
+      <div class="bm-user"><span class="bm-user-av"></span>雉工_</div>
+    </header>
+
+    <div class="bm-body">
+      <!-- 地图卡片 -->
+      <div class="bm-mapcard">
+        <div class="bm-map-frame">
+          <img src="assets/maps/bamboo_map.webp" alt="竹海基地">
+          <span class="bm-site site-a">A点 · 竹海 A</span>
+          <span class="bm-site site-b">B点 · 水坝 B</span>
+          <span class="bm-site site-a2">A点 · 水坝 A</span>
+          <span class="bm-site site-b2">B点 · 竹海 B</span>
+          <span class="bm-map-tag">地图</span>
+        </div>
+        <div class="bm-map-name">竹海基地 <small>BAMBOO BASE</small></div>
+        <ol class="bm-steps">
+          <li><b>01</b>竹海基地：摧毁 A 点或 B 点，或全歼敌方队伍</li>
+          <li><b>02</b>每回合：一回合内摧毁目标，或坚守到回合结束</li>
+          <li><b>03</b>胜利：先到 4 回合胜利，4:4 时按剩余人数判定</li>
+          <li><b>04</b>失败：回合耗尽目标未毁，或己方目标被毁</li>
+        </ol>
+      </div>
+
+      <!-- 模式与队伍 -->
+      <div class="bm-main">
+        <div class="bm-modes">
+          <button class="bm-modecard real selected" data-bmode="real">
+            <span class="bm-mc-ribbon">真人</span>
+            <span class="bm-mc-cn">真人匹配</span>
+            <span class="bm-mc-desc">10 个真人开局 · 纯匹配 / 相邻段位 / 不分区服</span>
+            <span class="bm-mc-figs">♟♟♟♟♟</span>
+          </button>
+          <button class="bm-modecard bot" data-bmode="bot">
+            <span class="bm-mc-ribbon">真实 · 人机</span>
+            <span class="bm-mc-cn">人机练习</span>
+            <span class="bm-mc-desc">4 个真人 对应 5 个人机 · 快速熟悉爆破点位</span>
+            <span class="bm-mc-figs gold">♟♟♟♟♟</span>
+          </button>
+        </div>
+
+        <div class="bm-squad">
+          <div class="bm-section-title">队伍 <small>SQUAD</small></div>
+          <div class="bm-team-row">
+            <div class="bm-teamcard">
+              <span class="bm-team-av">雉</span>
+              <div class="bm-team-info"><b>雉工</b><small>等级 45</small></div>
+              <span class="bm-team-flag">队长</span>
+            </div>
+            <div class="bm-teamcard empty">
+              <span class="bm-team-av">+</span>
+              <div class="bm-team-info"><b>空位</b><small>创建队伍后，邀请好友组队</small></div>
+            </div>
+          </div>
+          <div class="bm-code-row">
+            <button class="bm-code-gen" id="bomb-gen" data-action="bombgen">生成队伍码</button>
+            <input id="bomb-code-input" class="bm-code-input" type="text" maxlength="8" placeholder="队伍码" autocomplete="off" spellcheck="false">
+            <button class="bm-code-join" id="bomb-join" data-action="bombjoin">加入</button>
+          </div>
+          <div class="bm-squad-tip" id="bomb-mode-sub">凑满 10 个真人马上开局，等待过久将按规则补人机</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bm-footer">
+      <button class="bm-back" data-action="back">返回</button>
+      <button class="bm-start" id="bomb-start-btn" data-action="bombstart"><span class="bs-main">开始匹配</span><span class="bs-go">60 ›</span></button>
+    </footer>
+  </section>
+
+  <!-- ============ 爆破 · 匹配等待 ============ -->
+  <section id="bombwait-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="bw-topbar">
+      <div class="bw-title">
+        <span class="bw-crumb">BOMB · 5V5 · 竹海基地</span>
+        <span class="bw-mode" id="bw-mode">爆破 · 真人匹配</span>
+      </div>
+      <div class="bw-clock" id="bw-clock">9:02</div>
+      <div class="bw-tools">
+        <button class="bw-tool" data-action="bombclose" title="收起">↩</button>
+        <button class="bw-tool" data-action="bombclose" title="关闭">✕</button>
+      </div>
+    </header>
+
+    <div class="bw-body">
+      <div class="bw-teams">
+        <div class="bw-team orange" id="bw-left"></div>
+        <div class="bw-radar-wrap">
+          <canvas id="bw-radar" width="240" height="240"></canvas>
+        </div>
+        <div class="bw-team blue" id="bw-right"></div>
+      </div>
+      <div class="bw-count" id="bw-pct">1 / 10 名玩家</div>
+      <div class="bw-progress"><i id="bw-bar-fill"></i></div>
+      <div class="bw-tip" id="bw-tip">凑满 10 个真人马上开局，最多再等 21 秒。之后取双数真人两边平分，空位两边各补一样多的人机</div>
+      <div class="bw-btns">
+        <button class="bw-cancel" data-action="bombcancel">取消匹配</button>
+        <button class="bw-min" data-action="bombclose">收起</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 天梯排位 / 匹配大厅 ============ -->
+  <section id="match-screen" class="screen">
+    <div class="menu-grid"></div>
+    <div class="match-topbar">
+      <div class="match-brand">
+        <span class="match-logo" id="match-logo">RANKED</span>
+        <span class="match-lv">LV.1</span>
+      </div>
+      <div class="match-tabs">
+        <button class="mtab active" data-matchtab="ranked">排位 <small>计分位</small></button>
+        <button class="mtab" data-matchtab="casual">匹配 <small>不计分</small></button>
+      </div>
+      <button class="back-btn match-back" data-action="back">‹ 返回大厅</button>
+    </div>
+
+    <div class="match-body">
+      <div class="match-main">
+        <div class="match-head">
+          <div class="match-title" id="match-title">天梯排位</div>
+          <div class="match-desc" id="match-desc">第一赛季 · 无上黄金三 · 打满五局</div>
+          <div class="match-desc2" id="match-desc2">人机对战也会影响天梯积分吗？ · 胜率 ×10% · 普通 ×25% · 困难 ×50%（8000分以下 · 键盘除外）</div>
+        </div>
+
+        <div class="match-profile">
+          <div class="rank-badge">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <circle cx="50" cy="50" r="44" fill="#151d18" stroke="#3a4a40" stroke-width="2"/>
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#2a3a30" stroke-width="6" stroke-dasharray="4 3"/>
+              <path d="M50 22 L64 32 L60 50 L50 60 L40 50 L36 32 Z" fill="#6b7a72" stroke="#93a49b" stroke-width="2"/>
+              <path d="M50 22 L50 60 L40 50 L36 32 Z" fill="#8a9a91"/>
+            </svg>
+          </div>
+          <div class="rank-info">
+            <div class="rank-cap">当前段位</div>
+            <div class="rank-name">石头 <b>102</b>分</div>
+            <div class="rank-progress"><span style="width:34%"></span></div>
+            <div class="rank-next">距离「金」还差 198 分</div>
+          </div>
+          <div class="match-stats">
+            <div class="mstat"><b>1</b><span>场次</span></div>
+            <div class="mstat"><b>0</b><span>胜场</span></div>
+            <div class="mstat"><b>0%</b><span>胜率</span></div>
+          </div>
+        </div>
+
+        <div class="match-modes" id="match-modes">
+          <button class="match-mode selected" data-mq="1v1">
+            <div class="mq-top"><span class="mq-badge">1V1</span><span class="mq-tag">已选择</span></div>
+            <div class="mq-icon">🗡️ vs 🗡️</div>
+            <div class="mq-name" id="mqn-0">天梯 1V1</div>
+            <div class="mq-desc" id="mqd-0">单人对局 · 胜利+20分，失败-10分</div>
+          </button>
+          <button class="match-mode" data-mq="2v2">
+            <div class="mq-top"><span class="mq-badge green">2V2</span></div>
+            <div class="mq-icon">🛡️ vs 🛡️</div>
+            <div class="mq-name" id="mqn-1">2V2 组队</div>
+            <div class="mq-desc" id="mqd-1">好友组队 · 随机匹配</div>
+          </button>
+          <button class="match-mode" data-mq="8p">
+            <div class="mq-top"><span class="mq-badge yellow">BP</span></div>
+            <div class="mq-icon">🏆</div>
+            <div class="mq-name" id="mqn-2">8人淘汰赛</div>
+            <div class="mq-desc" id="mqd-2">八人一局 · 一局定胜负</div>
+          </button>
+        </div>
+
+        <div class="match-leaderboard">
+          <div class="lb-title">TOP 50 <span>排行榜</span></div>
+          <div class="lb-row"><i class="lb-rank gold">1</i><span>小号的凉凉</span><b>1937</b></div>
+          <div class="lb-row"><i class="lb-rank silver">2</i><span>一只白鹅awa</span><b>1764</b></div>
+          <div class="lb-row"><i class="lb-rank bronze">3</i><span>AnooBOICE</span><b>1644</b></div>
+        </div>
+      </div>
+
+      <div class="match-side">
+        <div class="match-player">
+          <canvas id="match-preview" width="240" height="300"></canvas>
+          <div class="match-player-name">石头 · 当前段位</div>
+        </div>
+        <div class="match-online"><i></i> 匹配端游玩家 <b>开</b></div>
+      </div>
+    </div>
+
+    <div class="match-bottombar">
+      <button class="msub-btn" data-action="back">返回</button>
+      <button class="msub-btn" data-action="wardrobe">⚒ 改枪</button>
+      <button class="mstart-btn" data-action="matchstart" id="match-start-btn">
+        <span>开始匹配</span><small id="match-start-sub">按段位优先 · 平均 1 分钟内</small><b>GO ›</b>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 8人淘汰赛 · 等待大厅 ============ -->
+  <section id="tour-wait-screen" class="screen">
+    <div class="menu-grid"></div>
+    <div class="tour-wait-head">
+      <div class="tour-logo">TOURNAMENT</div>
+      <div class="tour-head-text">
+        <div class="tour-title">8 人淘汰赛</div>
+        <div class="tour-sub">正在集结 · 满 8 人自动开赛</div>
+      </div>
+    </div>
+    <div class="tour-wait-stage" id="tour-wait-stage">
+      <div class="tour-ring">
+        <svg viewBox="0 0 200 200" width="100%" height="100%">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,90,31,.15)" stroke-width="3"/>
+          <circle id="tour-ring-arc" cx="100" cy="100" r="92" fill="none" stroke="#ff5a1f" stroke-width="4"
+                  stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="500"
+                  transform="rotate(-90 100 100)"/>
+        </svg>
+        <div class="tour-ring-center">
+          <div class="tour-crown"><svg viewBox="0 0 60 60" width="100%" height="100%">
+            <defs><linearGradient id="goldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#c8951e"/></linearGradient></defs>
+            <path d="M8 20 L14 26 L20 14 L30 24 L40 14 L46 26 L52 20 L48 40 Q30 52 12 40 Z" fill="url(#goldg)" stroke="#8a6410" stroke-width="1.5"/>
+            <circle cx="30" cy="34" r="7" fill="#8a6410"/><path d="M30 29 L32 34 L30 39 L28 34 Z" fill="#ffe98a"/>
+          </svg></div>
+          <div class="tour-count"><b id="tour-count">1</b>/8</div>
+          <div class="tour-waited" id="tour-waited">已等待 0:02</div>
+        </div>
+      </div>
+      <div class="tour-me"><img src="assets/images/0.webp" alt=""> bili_36200851958</div>
+      <!-- 7 个等待席位由 JS 生成 -->
+    </div>
+    <button class="tour-cancel" data-action="tourcancel">取消排队</button>
+  </section>
+
+  <!-- ============ 8人淘汰赛 · 对阵图 ============ -->
+  <section id="tour-bracket-screen" class="screen">
+    <div class="menu-grid"></div>
+    <div class="tour-br-head">
+      <div class="tour-logo">TOURNAMENT</div>
+      <div class="tour-head-text">
+        <div class="tour-title">8 人淘汰赛</div>
+        <div class="tour-sub">每场胜出即晋级 · 每局随机一把枪 · 输了淘汰</div>
+      </div>
+      <div class="tour-phases">
+        <button class="tphase active" data-phase="quarter">八强</button>
+        <button class="tphase" data-phase="semi">半决赛</button>
+        <button class="tphase" data-phase="final">决赛</button>
+        <button class="tphase" data-phase="champion">冠军</button>
+      </div>
+    </div>
+    <div class="tour-br-body">
+      <div class="tour-bracket" id="tour-bracket"><!-- JS 生成树状对阵 --></div>
+      <div class="tour-side">
+        <div class="tour-panel-head">
+          <div class="tour-panel-title" id="tour-phase-title">八强</div>
+          <div class="tour-panel-desc" id="tour-phase-desc">等待其他比赛结束，你的下一场准备会自动开始。</div>
+        </div>
+        <div class="tour-panel-stats">
+          <div><b>0</b><span>累计伤害</span></div>
+          <div><b id="tour-alive">8</b><span>剩余选手</span></div>
+        </div>
+        <div class="tour-player-list" id="tour-player-list"><!-- JS 生成 --></div>
+        <button class="tour-start" data-action="tourfight">进入比赛</button>
+      </div>
+    </div>
+    <button class="tour-quit" data-action="tourquit">退出（算输）</button>
+  </section>
+
+  <!-- ============ 人机对战弹窗 ============ -->
+  <div id="bot-modal" class="modal">
+    <div class="modal-box bot-box">
+      <div class="bot-head">人机对战</div>
+      <div class="bot-desc">和电脑对手打，赢了也能加天梯分（8000分以下）。困难图的机器人会找掩体，会探头杀人。</div>
+      <div class="bot-modes">
+        <button class="bot-mode selected" data-botmode="1v1">1V1</button>
+        <button class="bot-mode" data-botmode="2v2">2V2 · 带机器人队友</button>
+        <button class="bot-mode" data-botmode="8p">8人淘汰赛</button>
+        <button class="bot-mode" data-botmode="1v6">乱斗 · 1V6 人机</button>
+      </div>
+      <div class="bot-diffs">
+        <button class="bot-diff" data-botdiff="easy">简单 <small>胜利×10%</small></button>
+        <button class="bot-diff selected" data-botdiff="normal">普通 <small>胜利×25%</small></button>
+        <button class="bot-diff" data-botdiff="hard">困难 <small>胜利×50%</small></button>
+      </div>
+      <div class="bot-tip">赢了加分规则：普通 = 排位胜场的 25%，输了不扣分。8000 分以上不再加。</div>
+      <button class="bot-start" data-action="botstart">开始</button>
+      <button class="bot-close" data-action="closemodal">关闭</button>
+    </div>
+  </div>
+
+  <!-- ============ 训练模式弹窗 ============ -->
+  <div id="mode-modal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">训练 <span>TRAINING · 不计段位 · 随时开打</span></div>
+        <button class="modal-close" data-action="closemodal">✕</button>
+      </div>
+      <div class="modal-cards">
+        <button class="train-card card-pink" data-action="openbot">
+          <div class="train-card-top">训练 / TRAINING</div>
+          <div class="train-card-title">人机对战</div>
+          <div class="train-card-desc">1V2 · 8人意愿 · 乱斗<br>简单 / 普通 / 困难</div>
+          <div class="train-enter">进入 ›</div>
+        </button>
+        <button class="train-card card-blue" data-action="play" data-mode="range">
+          <div class="train-card-top">靶场 / RANGE</div>
+          <div class="train-card-title">靶场训练</div>
+          <div class="train-card-desc">自动射击 · 移动靶<br>调成想练的地方</div>
+          <div class="train-enter">进入 ›</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 5V5 合集弹窗 ============ -->
+  <div id="squad-modal" class="modal">
+    <div class="modal-box squad-box">
+      <div class="squad-head">
+        <div class="squad-badge"><span class="sq-badge-mark"></span><b>03</b><i>5V5</i></div>
+        <div class="squad-titles">
+          <div class="squad-title">5V5 合集</div>
+          <div class="squad-sub">两队各 5 人 · 不计天梯分 · 可以和人机打，也可以真人匹配</div>
+        </div>
+        <button class="squad-close" data-action="closemodal">✕</button>
+      </div>
+      <div class="squad-cards">
+        <button class="squad-card sq-blue" data-action="play" data-mode="team">
+          <div class="sq-banner"><span class="sq-num">01</span></div>
+          <div class="sq-body">
+            <div class="sq-tag"><span class="sq-dot"></span>01 TEAM</div>
+            <div class="sq-name">团队竞技</div>
+            <ul class="sq-rules">
+              <li>倒下 3 秒后复活</li>
+              <li>先到 40 杀，或 6 分钟到时杀得多的赢</li>
+              <li>自选主武器 + 手枪</li>
+            </ul>
+          </div>
+          <div class="sq-foot"><span>进入</span><span class="sq-go">GO ›</span></div>
+        </button>
+        <button class="squad-card sq-orange" data-action="play" data-mode="hotpoint">
+          <div class="sq-banner"><span class="sq-num">02</span></div>
+          <div class="sq-body">
+            <div class="sq-tag"><span class="sq-dot"></span>02 HARDPOINT</div>
+            <div class="sq-name">热区争夺</div>
+            <ul class="sq-rules">
+              <li>热区在五个点之间轮换</li>
+              <li>只有一方在区里时每秒 +1</li>
+              <li>先到 150 分，或 8 分钟到时分的赢</li>
+            </ul>
+          </div>
+          <div class="sq-foot"><span>进入</span><span class="sq-go">GO ›</span></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 仓库 / 装扮 ============ -->
+  <section id="wardrobe-screen" class="screen">
+    <div class="menu-grid"></div>
+    <header class="sub-topbar">
+      <button class="back-btn" data-action="back">‹ 返回大厅</button>
+      <div class="sub-title">衣柜 <span>WARDROBE</span></div>
+      <div class="uid-tag">UID 3620081958</div>
+    </header>
+    <div class="wardrobe-body">
+      <div class="wardrobe-tabs" id="wardrobe-tabs">
+        <button class="wtab active" data-tab="skin">皮肤</button>
+        <button class="wtab" data-tab="cape">披风</button>
+        <button class="wtab" data-tab="hat">帽子</button>
+        <button class="wtab" data-tab="neck">脖子</button>
+        <button class="wtab" data-tab="prefix">前缀</button>
+        <button class="wtab" data-tab="gun">枪皮</button>
+      </div>
+      <div class="wardrobe-items" id="wardrobe-items"></div>
+      <div class="wardrobe-detail" id="wardrobe-detail"></div>
+    </div>
+    <div class="wardrobe-preview">
+      <canvas id="preview-canvas" width="240" height="300"></canvas>
+      <div class="preview-name" id="preview-name">摇摆企鹅</div>
+    </div>
+    <button class="equip-btn" id="equip-btn" data-action="equip">已装备</button>
+  </section>
+
+  <!-- ============ 仓库 STASH ============ -->
+  <section id="stash-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>30</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+        <small>资深大学</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem active" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem" data-gsnav="商店">商店</button>
+      <button class="gs-navitem" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem" data-gsnav="任务">任务</button>
+      <button class="gs-navitem" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="st-body">
+      <!-- 左侧仓储网格 -->
+      <div class="st-grid-panel">
+        <div class="st-panel-title">仓库 <small>STASH</small><span class="st-cap">已用 <b id="st-cap">0 / 35</b></span></div>
+        <div class="st-grid" id="st-grid"></div>
+        <div class="st-grid-foot">
+          <button class="st-tool" data-st="tidy">▦ 整理</button>
+          <button class="st-tool" data-st="all">⇩ 全部存入</button>
+          <button class="st-tool ghost" data-st="reset">重置</button>
+        </div>
+      </div>
+
+      <!-- 中间竖向操作带 -->
+      <div class="st-divider">
+        <div class="st-drag" title="点物品选中，再点格子移过去">≣</div>
+        <div class="st-arrow">▲</div>
+        <div class="st-track"><i></i></div>
+        <div class="st-arrow">▼</div>
+      </div>
+
+      <!-- 右侧背包物品栏 -->
+      <div class="st-bag-panel">
+        <div class="st-panel-title">背包 <small>BACKPACK</small><span class="st-cap">待存放 <b id="st-bag-count">—</b></span></div>
+        <div class="st-filters" id="st-filters"></div>
+        <div class="st-bag" id="st-bag"></div>
+      </div>
+    </div>
+
+    <div class="st-bottom">
+      <div class="st-hint" id="st-hint"><b>点物品选中 · 再点格子移过去</b>　|　点已放入的物品可移动或取回</div>
+      <div class="st-detail" id="st-detail"></div>
+    </div>
+  </section>
+
+  <!-- ============ 改枪 / 军械库 GUNSMITH ============ -->
+  <section id="gunsmith-screen" class="screen">
+    <div class="menu-grid"></div>
+
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>30</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+        <small>资深大学</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav" id="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem" data-gsnav="商店">商店</button>
+      <button class="gs-navitem" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem active" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem" data-gsnav="任务">任务</button>
+      <button class="gs-navitem" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="gs-body">
+      <!-- 01 GUNS -->
+      <div class="gs-col">
+        <div class="gs-col-head"><span class="gs-no" style="--c:var(--violet)">01</span>GUNS<small>枪械</small></div>
+        <div class="gs-gunlist" id="gs-gunlist"></div>
+      </div>
+
+      <!-- 02 PARTS -->
+      <div class="gs-col">
+        <div class="gs-col-head"><span class="gs-no" style="--c:var(--rose)">02</span>PARTS<small>配件</small></div>
+        <div class="gs-parts-wrap">
+          <div class="gs-gunname-row">
+            <div class="gs-gunname" id="gs-gunname">冲烽手枪 · <em>紫</em></div>
+            <button class="gs-preset-btn" data-action="gspreset" title="改装方案预设">▦ 方案</button>
+          </div>
+          <div class="gs-preview"><canvas id="gs-canvas" width="440" height="170"></canvas>
+            <button class="gs-inspect-btn" data-action="gsinspect" title="检视枪械 (I)"><i></i>检视</button>
+          </div>
+          <div class="gs-slots" id="gs-slots"></div>
+        </div>
+      </div>
+
+      <!-- 03 STATS -->
+      <div class="gs-col">
+        <div class="gs-col-head"><span class="gs-no" style="--c:var(--mint)" >03</span>STATS<small>数值</small></div>
+        <div class="gs-stats-wrap">
+          <div class="gs-skinline" id="gs-skinline">紫枪属性：后坐力和换弹时间 <b>-10%</b></div>
+          <div id="gs-stats"></div>
+          <div class="gs-skins" id="gs-skins"></div>
+          <div class="gs-battle" id="gs-battle"></div>
+          <div class="gs-modtitle">配件词条 · MODS</div>
+          <div class="gs-mods" id="gs-mods"></div>
+          <div class="gs-note" id="gs-note">仓库里能装到「枪口」的配件，指上去看上以后的数值。<br>仓库里没有：商店能买白标到紫标的（蓝标、红标到等级才开）。金标、红标只能从图里带出。</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="gs-footer">
+      <span class="gs-footer-tip">仅「主武器 / 副武器」携带改装进入实战 · 对枪模式用制式配枪</span>
+      <button class="gs-footer-btn" data-gsequip="primary">设为主武器</button>
+      <button class="gs-footer-btn" data-gsequip="secondary">设为副武器</button>
+      <button class="gs-footer-btn" data-action="gsback">返回大厅</button>
+      <button class="gs-footer-btn primary" data-action="play" data-mode="extract">装备并出发 ›</button>
+    </footer>
+  </section>
+
+
+  <!-- ============ 商店 SHOP ============ -->
+  <section id="shop-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>30</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+        <small>资深大学</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem active" data-gsnav="商店">商店</button>
+      <button class="gs-navitem" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem" data-gsnav="任务">任务</button>
+      <button class="gs-navitem" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="sh-body">
+      <div class="sh-head">
+        <div class="sh-tabs" id="sh-tabs">
+          <button class="sh-tab active" data-shtab="weapon">枪械</button>
+          <button class="sh-tab" data-shtab="frag">薯条</button>
+          <button class="sh-tab" data-shtab="supply">补给</button>
+        </div>
+        <div class="sh-wallet">
+          <span class="sh-w"><i class="gs-coin"></i><b data-money>319,822</b></span>
+          <span class="sh-w frag"><i class="gs-shard"></i><b data-frag>260</b></span>
+        </div>
+      </div>
+      <div class="sh-grid" id="sh-grid"></div>
+    </div>
+
+    <footer class="gs-footer">
+      <span class="gs-footer-tip">购买后永久拥有 · 到「改枪」装填配件后出战</span>
+      <button class="gs-footer-btn" data-gsnav="兑换">去兑换</button>
+      <button class="gs-footer-btn primary" data-gsnav="改枪">去改枪 ›</button>
+    </footer>
+  </section>
+
+  <!-- ============ 兑换 REDEEM ============ -->
+  <section id="redeem-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>30</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+        <small>资深大学</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem" data-gsnav="商店">商店</button>
+      <button class="gs-navitem active" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem" data-gsnav="任务">任务</button>
+      <button class="gs-navitem" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="rd-body">
+      <div class="rd-left">
+        <div class="rd-card">
+          <div class="rd-title">兑换码 <small>CODE</small></div>
+          <input id="rd-input" class="rd-input" placeholder="输入兑换码" maxlength="24" autocomplete="off">
+          <button class="gs-footer-btn primary rd-go" data-rdcode>立即兑换</button>
+          <div class="rd-hint">输入兑换码领取薯票与碎片，每个码只能用一次。</div>
+        </div>
+        <div class="rd-card">
+          <div class="rd-title">薯条碎片 <small>FRAGMENT</small></div>
+          <div class="rd-frag"><b data-frag>260</b><span>可用于兑换限定枪械</span></div>
+          <div class="rd-hint">抽到重复枪械会自动折算成碎片。</div>
+        </div>
+        <div class="rd-card rd-logcard">
+          <div class="rd-title">最近记录 <small>LOG</small></div>
+          <div class="rd-log" id="rd-log"></div>
+        </div>
+      </div>
+      <div class="rd-right">
+        <div class="gs-col-head"><span class="gs-no" style="--c:var(--gold)">04</span>EXCHANGE<small>碎片兑换</small></div>
+        <div class="rd-grid" id="rd-grid"></div>
+      </div>
+    </div>
+
+    <footer class="gs-footer">
+      <span class="gs-footer-tip">碎片来自抽奖重复与战绩奖励 · 兑换后永久拥有</span>
+      <button class="gs-footer-btn" data-gsnav="商店">去商店</button>
+      <button class="gs-footer-btn primary" data-gsnav="改枪">去改枪 ›</button>
+    </footer>
+  </section>
+
+  <!-- ============ 抽奖 GACHA ============ -->
+  <section id="gacha-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>30</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+        <small>资深大学</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem" data-gsnav="商店">商店</button>
+      <button class="gs-navitem" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem active" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem" data-gsnav="任务">任务</button>
+      <button class="gs-navitem" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="gc-body">
+      <div class="gc-left">
+        <div class="gc-machine">
+          <div class="gc-m-top"><span>POTATO SUPPLY</span><b>军械补给箱</b></div>
+          <div class="gc-drum"><canvas id="gc-canvas" width="470" height="300"></canvas><div class="gc-glow"></div></div>
+          <div class="gc-pity">保底进度 <b id="gc-pity">0</b> / 60 · 必出金色以上</div>
+        </div>
+        <div class="gc-btns">
+          <button class="gc-btn" data-gcpull="1"><b>单抽</b><span>600 薯票</span></button>
+          <button class="gc-btn hot" data-gcpull="10"><b>十连</b><span>5,400 薯票 · 省 600</span></button>
+        </div>
+      </div>
+      <div class="gc-right">
+        <div class="gs-col-head"><span class="gs-no" style="--c:var(--hot)">05</span>POOL<small>奖池与概率</small></div>
+        <div class="gc-pool" id="gc-pool"></div>
+        <div class="gc-hist" id="gc-hist"></div>
+        <div class="gc-stat">
+          <div><b id="gc-total">0</b><span>累计抽奖</span></div>
+          <div><b id="gc-owned">0</b><span>已解锁枪械</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gc-reveal" id="gc-reveal">
+      <div class="gc-reveal-head">获得物资 <small>REWARDS</small></div>
+      <div class="gc-cards" id="gc-cards"></div>
+      <button class="gc-reveal-ok" data-gcclose>收下 ›</button>
+    </div>
+
+    <footer class="gs-footer">
+      <span class="gs-footer-tip">重复枪械自动折算碎片 · 60 次保底金色以上</span>
+      <button class="gs-footer-btn" data-gsnav="兑换">去兑换</button>
+      <button class="gs-footer-btn primary" data-gsnav="改枪">去改枪 ›</button>
+    </footer>
+  </section>
+
+  <!-- ============ 任务 TASKS ============ -->
+  <section id="task-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>30</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+        <small>资深大学</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem" data-gsnav="商店">商店</button>
+      <button class="gs-navitem" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem active" data-gsnav="任务">任务</button>
+      <button class="gs-navitem" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="ms-body">
+      <div class="ms-main">
+        <div class="ms-tabs" id="ms-tabs">
+          <button class="ms-tab active" data-mstab="daily">每日任务 <small>DAILY</small></button>
+          <button class="ms-tab" data-mstab="weekly">每周任务 <small>WEEKLY</small></button>
+        </div>
+        <div class="ms-list" id="ms-list"></div>
+      </div>
+      <aside class="ms-side">
+        <div class="ms-side-card ms-act-card">
+          <div class="ms-side-title">活跃度 <small>ACTIVITY</small></div>
+          <div class="ms-act-ring" id="ms-act-ring">
+            <div class="ms-act-inner"><b id="ms-act-val">0</b><span>/ 100</span></div>
+          </div>
+          <div class="ms-act-bar"><i id="ms-act-fill"></i></div>
+          <div class="ms-act-hint">领取任务奖励可提升活跃度，满 100 开启周常宝箱。</div>
+          <button class="ms-act-claim" id="ms-act-claim" data-actclaim disabled>还差 100 活跃度</button>
+        </div>
+        <div class="ms-side-card">
+          <div class="ms-side-title">任务说明 <small>RULES</small></div>
+          <ul class="ms-rules">
+            <li>每日任务每天 00:00 重置</li>
+            <li>每周任务每周一 00:00 重置</li>
+            <li>任意模式对局结束后自动累计进度</li>
+            <li>活跃度满 100 可领周常宝箱</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="gs-footer">
+      <span class="gs-footer-tip">任务进度自动累计 · 奖励直接进入账户</span>
+      <button class="gs-footer-btn" data-gsnav="战绩">查看战绩</button>
+      <button class="gs-footer-btn primary" data-action="play" data-mode="extract">去对局 ›</button>
+    </footer>
+  </section>
+
+  <!-- ============ 战绩 RECORDS ============ -->
+  <section id="record-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>30</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+        <small>资深大学</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem" data-gsnav="商店">商店</button>
+      <button class="gs-navitem" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem" data-gsnav="任务">任务</button>
+      <button class="gs-navitem active" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="rc-body">
+      <div class="rc-top">
+        <div class="rc-stat"><b id="rc-matches">0</b><span>总场次</span></div>
+        <div class="rc-stat"><b id="rc-wins">0</b><span>胜场</span></div>
+        <div class="rc-stat"><b id="rc-winrate">0%</b><span>胜率</span></div>
+        <div class="rc-stat"><b id="rc-kd">0.00</b><span>K / D</span></div>
+        <div class="rc-stat"><b id="rc-dmg">0</b><span>场均伤害</span></div>
+        <div class="rc-stat"><b id="rc-acc">0%</b><span>命中率</span></div>
+      </div>
+      <div class="rc-filter" id="rc-filter"></div>
+      <div class="rc-list" id="rc-list"></div>
+    </div>
+
+    <footer class="gs-footer">
+      <span class="gs-footer-tip">最近 40 场对局 · 数据本地保存</span>
+      <button class="gs-footer-btn" data-action="exstats">数据统计</button>
+      <button class="gs-footer-btn primary" data-action="play" data-mode="extract">再来一局 ›</button>
+    </footer>
+  </section>
+
+  <!-- ============ 搜打撤战绩统计 EXTRACT STATS ============ -->
+  <section id="stat-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>45</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <small>撤离之王</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem" data-gsnav="商店">商店</button>
+      <button class="gs-navitem" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem" data-gsnav="任务">任务</button>
+      <button class="gs-navitem active" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="es-body">
+      <div class="es-stats">
+        <div class="es-stat"><span class="es-tag radio">RADIOS</span><span class="es-label">总局数</span><b id="es-runs">0</b></div>
+        <div class="es-stat"><span class="es-tag extract">EXTRACT</span><span class="es-label">撤离率</span><b id="es-rate">0%</b></div>
+        <div class="es-stat"><span class="es-tag total">TOTAL</span><span class="es-label">带出总价值</span><b id="es-loot">0</b></div>
+        <div class="es-stat"><span class="es-tag best">BEST</span><span class="es-label">单局最高</span><b id="es-best">0</b></div>
+        <div class="es-stat"><span class="es-tag kills">KILLS</span><span class="es-label">击倒</span><b id="es-kills">0</b></div>
+        <div class="es-stat"><span class="es-tag guards">GUARDS</span><span class="es-label">其中守卫</span><b id="es-guards">0</b></div>
+      </div>
+
+      <div class="es-lower">
+        <div class="es-trophy">
+          <div class="es-panel-title"><span class="es-ptag trophy">TROPHY</span>最值钱的一次带出</div>
+          <div class="es-trophy-inner">
+            <div class="es-trophy-icon">✦</div>
+            <div class="es-trophy-info"><b id="es-trophy-name">—</b><small>单局最高带出物资</small></div>
+            <div class="es-trophy-value" id="es-trophy-value">0</div>
+          </div>
+        </div>
+        <div class="es-week">
+          <div class="es-panel-title"><span class="es-ptag weekly">WEEKLY</span>本周 · 每周一清零</div>
+          <div class="es-week-sum">本周带出 <b id="es-week-loot">0</b> · 单局最高 <b id="es-week-best">0</b></div>
+          <div class="es-board" id="es-board"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="gs-footer">
+      <span class="gs-footer-tip">全部数据来自真实对局 · 本地保存</span>
+      <button class="gs-footer-btn" data-action="records">对局记录</button>
+      <button class="gs-footer-btn primary" data-action="play" data-mode="extract">去搜打撤 ›</button>
+    </footer>
+  </section>
+
+  <!-- ============ 科技 TECH ============ -->
+  <section id="tech-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="gs-topbar">
+      <button class="gs-back" data-action="gsback" title="返回">‹</button>
+      <div class="gs-logo">
+        <div class="gs-logo-stripe"></div>
+        <div class="gs-logo-txt">
+          <span class="gs-logo-no">06</span>
+          <span class="gs-logo-cn">搜打撤</span>
+          <span class="gs-logo-en">EXTRACT</span>
+        </div>
+      </div>
+      <button class="gs-tbtn" data-action="settings">显示设置</button>
+      <button class="gs-tbtn" data-action="gshowcase">玩法说明</button>
+      <div class="gs-level">
+        <b>LV <em>30</em></b>
+        <span class="gs-exp"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+        <small>资深大学</small>
+      </div>
+      <div class="gs-money">
+        <i class="gs-coin"></i><b data-money>319,822</b><small>薯票</small>
+      </div>
+    </header>
+
+    <nav class="gs-nav">
+      <button class="gs-navitem" data-gsnav="出发">出发</button>
+      <button class="gs-navitem active" data-gsnav="科技">科技</button>
+      <button class="gs-navitem" data-gsnav="基地">基地</button>
+      <button class="gs-navitem" data-gsnav="仓库">仓库</button>
+      <button class="gs-navitem" data-gsnav="商店">商店</button>
+      <button class="gs-navitem" data-gsnav="兑换">兑换</button>
+      <button class="gs-navitem" data-gsnav="抽奖">抽奖</button>
+      <button class="gs-navitem" data-gsnav="改枪">改枪</button>
+      <button class="gs-navitem" data-gsnav="任务">任务</button>
+      <button class="gs-navitem" data-gsnav="战绩">战绩</button>
+      <button class="gs-navitem gs-save" data-gsnav="存档">存档</button>
+    </nav>
+
+    <div class="tc-body">
+      <div class="tc-left">
+        <div class="tc-head">
+          <span class="gs-no" style="--c:var(--violet)">07</span>科技树 <small>TECH TREE</small>
+          <div class="tc-wallet">
+            <span><i class="gs-coin"></i><b data-money>319,822</b></span>
+            <span class="frag"><i class="gs-shard"></i><b data-frag>260</b></span>
+          </div>
+        </div>
+        <div class="tc-grid" id="tc-grid"></div>
+        <div class="tc-foot">
+          <span class="tc-foot-badge">TIP</span>
+          <p>科技加成对全部模式生效：弹道 / 换弹 / 精准作用于改装枪械，备弹与护甲在下一局入场时结算，后勤加成每局结算即到账。</p>
+        </div>
+      </div>
+      <aside class="tc-side">
+        <div class="tc-detail" id="tc-detail"></div>
+        <div class="tc-bonus" id="tc-bonus"></div>
+        <div class="tc-tip">
+          <div class="tc-tip-title">科研说明 <small>NOTES</small></div>
+          <ul>
+            <li>升级消耗薯票，部分等级额外消耗薯条碎片。</li>
+            <li>加成即时写入实战参数，下一局自动生效。</li>
+            <li>「精准射击」「战地后勤」需要前置科技等级。</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="gs-footer">
+      <span class="gs-footer-tip">科技加成真实生效：伤害 / 换弹 / 备弹 / 护甲 / 散布 / 结算</span>
+      <button class="gs-footer-btn" data-gsnav="任务">去做任务</button>
+      <button class="gs-footer-btn primary" data-gsnav="改枪">去改枪 ›</button>
+    </footer>
+  </section>
+
+  <!-- ============ 枪械检视 ============ -->
+  <div id="inspect-modal" class="modal">
+    <div class="modal-box inspect-box">
+      <div class="modal-head">
+        <div class="modal-title">枪械检视 <span id="inspect-title">INSPECT · 360°</span></div>
+        <button class="modal-close" data-action="closemodal">✕</button>
+      </div>
+      <div class="inspect-body">
+        <div class="inspect-stage">
+          <canvas id="inspect-canvas" width="760" height="340"></canvas>
+        </div>
+        <aside class="inspect-side">
+          <div class="inspect-name" id="inspect-name">突击步枪</div>
+          <div class="inspect-sub" id="inspect-sub">紫色 · 主武器</div>
+          <div class="inspect-parts" id="inspect-parts"></div>
+          <div class="inspect-stats" id="inspect-stats"></div>
+          <button class="inspect-again" data-action="gsreplay">再看一次 ›</button>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 改装方案预设 ============ -->
+  <div id="preset-modal" class="modal">
+    <div class="modal-box preset-box">
+      <div class="modal-head">
+        <div class="modal-title">改装方案 <span>LOADOUT PRESETS · 最多 6 套</span></div>
+        <button class="modal-close" data-action="closemodal">✕</button>
+      </div>
+      <div class="preset-body" id="preset-body"></div>
+      <div class="preset-foot">
+        <span class="preset-tip">保存当前全部枪械的配件 / 皮肤 / 主副武器选择，可随时一键读取。</span>
+        <button class="preset-close" data-action="closemodal">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 风格工坊 · 主题切换 ============ -->
+  <section id="theme-screen" class="screen paper-sys">
+    <div class="menu-grid"></div>
+    <header class="th-topbar">
+      <div class="th-brand">
+        <span class="th-mark">◧</span>
+        <b>风格工坊</b><small>THEME WORKSHOP</small>
+      </div>
+      <div class="th-topright">
+        <span class="th-current" id="th-current">当前预览：<b>纸质军工</b></span>
+        <button class="th-back-top" data-action="themeback" type="button">返回</button>
+      </div>
+    </header>
+    <div class="th-body">
+      <div class="th-left">
+        <div class="th-section-title">选择风格 <small>SELECT THEME</small></div>
+        <div class="th-list" id="th-list"></div>
+      </div>
+      <div class="th-right">
+        <div class="th-preview">
+          <div class="th-preview-head"><span>实时预览</span><small>LIVE PREVIEW</small></div>
+          <div class="th-preview-frame">
+            <div class="th-pv-top">
+              <span class="th-pv-logo">土豆史诗 · POTATO EPIC</span>
+              <span class="th-pv-dots"><i></i><i></i><i></i></span>
+            </div>
+            <div class="th-pv-body">
+              <div class="th-pv-left">
+                <div class="th-pv-hero">土豆史诗<br>POTATO EPIC</div>
+                <div class="th-pv-sub">VOXEL SHOOTER · FREE TO PLAY</div>
+                <div class="th-pv-line"></div><div class="th-pv-line short"></div>
+              </div>
+              <div class="th-pv-right">
+                <div class="th-pv-btn"><i></i>对枪</div>
+                <div class="th-pv-btn b2"><i></i>排位</div>
+                <div class="th-pv-btn b3"><i></i>搜打撤</div>
+                <div class="th-pv-btn b4"><i></i>爆破</div>
+              </div>
+            </div>
+            <div class="th-pv-foot"><span>BUILD 2026.23 · THEME PREVIEW</span><span class="th-pv-go">开始游戏 ›</span></div>
+          </div>
+        </div>
+        <div class="th-detail" id="th-detail"></div>
+      </div>
+    </div>
+    <footer class="th-footer">
+      <button class="th-btn" data-action="themeback" type="button">取消返回</button>
+      <button class="th-btn primary" data-action="themeconfirm" type="button">应用风格</button>
+    </footer>
+  </section>
+
+  <!-- ============ 设置 ============ -->
+  <div id="settings-modal" class="modal">
+    <div class="modal-box settings-box">
+      <div class="modal-head">
+        <div class="modal-title">设置 <span>SETTINGS</span></div>
+        <button class="modal-close" data-action="closemodal">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="setting-row">
+          <label>背景音乐</label>
+          <input type="range" id="vol-music" min="0" max="100" value="45">
+          <span class="vol-val" id="vol-music-val">45</span>
+        </div>
+        <div class="setting-row">
+          <label>游戏音效</label>
+          <input type="range" id="vol-sfx" min="0" max="100" value="70">
+          <span class="vol-val" id="vol-sfx-val">70</span>
+        </div>
+        <div class="setting-row">
+          <label>转向灵敏度</label>
+          <input type="range" id="sens" min="1" max="10" value="5">
+          <span class="vol-val" id="sens-val">5</span>
+        </div>
+        <div class="setting-row toggle-row">
+          <label>视角平滑</label>
+          <button class="toggle on" id="toggle-smooth" data-toggle="smooth">ON</button>
+        </div>
+        <div class="setting-row toggle-row">
+          <label>显示网格</label>
+          <button class="toggle on" id="toggle-grid" data-toggle="grid">ON</button>
+        </div>
+        <div class="setting-row">
+          <label>画面质量</label>
+          <div class="quality-switch" id="quality-switch">
+            <button type="button" data-quality="pixel">像素</button>
+            <button type="button" data-quality="hd">高清</button>
+            <button type="button" data-quality="uhd">超清</button>
+          </div>
+        </div>
+        <div class="setting-row toggle-row">
+          <label>天空背景</label>
+          <button class="toggle on" id="toggle-sky" data-toggle="sky">ON</button>
+        </div>
+        <div class="setting-row">
+          <label>界面风格</label>
+          <button class="setting-theme-go" data-action="theme" type="button">风格工坊 ›</button>
+        </div>
+        <div class="setting-hint">横屏体验更佳 · WASD 移动 · 鼠标/触屏瞄准 · 左键射击 · R 换弹 · Shift 冲刺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 游戏画面 ============ -->
+  <!-- ============ VS 对战展示 ============ -->
+  <section id="vs-screen" class="screen vs-screen">
+    <div class="vs-bg"><div class="vs-bg-l"></div><div class="vs-bg-r"></div><div class="vs-slash"></div></div>
+    <div class="vs-head">
+      <div class="vs-title">人机对战 · 8人淘汰赛 · 八强 · <span id="vs-diff">普通</span></div>
+      <div class="vs-sub">1V1 · 五局 · 先赢三局胜 · 打满五局</div>
+    </div>
+    <div class="vs-stage">
+      <div class="vs-side vs-side-l">
+        <img class="vs-avatar" id="vs-avatar-me" alt="">
+        <div class="vs-card" id="vs-card-me"></div>
+      </div>
+      <div class="vs-center"><div class="vs-ring"><span>VS</span></div></div>
+      <div class="vs-side vs-side-r">
+        <img class="vs-avatar" id="vs-avatar-foe" alt="">
+        <div class="vs-card" id="vs-card-foe"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 准备对手 ============ -->
+  <section id="prep-screen" class="screen prep-screen">
+    <div class="prep-bg"></div>
+    <div class="prep-head">
+      <div class="prep-title">人机对战 · 8人淘汰赛 · 八强 · <span id="prep-diff">普通</span></div>
+      <div class="prep-sub">1V1 · 五局 · 先赢三局胜 · 打满五局</div>
+    </div>
+    <div class="prep-stage">
+      <div class="prep-side-l">
+        <img class="prep-avatar" id="prep-avatar" alt="">
+        <div class="prep-card" id="prep-card"></div>
+      </div>
+      <div class="prep-mid">
+        <div class="prep-wait">正在准备对手..</div>
+        <div class="prep-note">人机对战不计天梯分</div>
+      </div>
+      <div class="prep-side-r"><div class="prep-silhouette">?</div></div>
+    </div>
+    <button class="prep-cancel" data-action="prepcancel">取消</button>
+  </section>
+
+  <!-- ============ 进入场地加载 ============ -->
+  <section id="enter-screen" class="screen enter-screen">
+    <div class="enter-bar">正在进入场地…</div>
+  </section>
+
+  <section id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div class="game-hud" id="game-hud">
+      <div class="hud-topleft">
+        <div class="assist-badge" id="assist-badge" style="display:none"><b>辅助</b><span id="assist-badge-txt"></span></div>
+        <div class="hud-hp">
+          <div class="hud-icon">✚</div>
+          <div class="hud-hp-bar"><div class="hud-hp-fill" id="hp-fill"></div></div>
+          <div class="hud-num" id="hp-num">100</div>
+        </div>
+        <div class="hud-armor">
+          <div class="hud-icon">◈</div>
+          <div class="hud-hp-bar armor"><div class="hud-hp-fill armor" id="armor-fill"></div></div>
+          <div class="hud-num" id="armor-num">50</div>
+        </div>
+      </div>
+      <div class="hud-topcenter">
+        <div class="hud-mode" id="hud-mode">人机对战</div>
+        <div class="hud-timer" id="hud-timer">05:00</div>
+        <div class="hud-score"><span class="score-k">击杀 <b id="hud-kills">0</b></span><span class="score-d">死亡 <b id="hud-deaths">0</b></span></div>
+        <div class="hotzone-hud" id="hotzone-hud">
+          <div class="hz-score"><span class="hz-us" id="hz-self">0</span><span class="hz-vs">VS</span><span class="hz-them" id="hz-foe">0</span></div>
+          <div class="hz-status" id="hz-status">前往热区</div>
+        </div>
+      </div>
+      <div class="hud-topright">
+        <div class="minimap-wrap"><canvas id="minimap" width="120" height="120"></canvas></div>
+      </div>
+      <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i><span></span></div>
+      <div class="hit-marker" id="hit-marker">✕</div>
+      <div class="hud-bottomleft">
+        <div class="hud-weapon-name" id="weapon-name"> pistol</div>
+        <div class="hud-ammo"><span id="ammo-cur">12</span><span class="ammo-sep">/</span><span id="ammo-res">∞</span></div>
+      </div>
+      <div class="hud-bottomright">
+        <div class="weapon-slots" id="weapon-slots"></div>
+      </div>
+      <div class="kill-feed" id="kill-feed"></div>
+      <div class="loot-hud" id="loot-hud" style="display:none">
+        <div class="loot-hud-row"><span>背包</span><b id="loot-count">0 / 16</b></div>
+        <div class="loot-hud-row"><span>战利品价值</span><b id="loot-value">¥0</b></div>
+      </div>
+      <div class="loot-toast" id="loot-toast"></div>
+      <div class="damage-vignette" id="damage-vignette"></div>
+      <div class="hud-hint" id="hud-hint">WASD 移动 · 鼠标瞄准 · 左键射击 · R 换弹 · 1-4 切枪 · Shift 冲刺</div>
+      <button class="pause-btn" id="pause-btn" data-action="pause">Ⅱ</button>
+    </div>
+    <!-- 对枪回合HUD -->
+    <div class="duel-hud" id="duel-hud">
+      <div class="duel-top">
+        <div class="duel-weapon-panel">
+          <div class="duel-wp-name" id="duel-wp-name">狙击步枪</div>
+          <div class="duel-wp-bar"><div class="duel-wp-bar-fill" id="duel-wp-bar-fill"></div></div>
+          <div class="duel-wp-nums"><span id="duel-ammo-cur">10</span><small>/<span id="duel-ammo-max">10</span></small></div>
+          <div class="duel-wp-reserve">步枪弹 <b id="duel-ammo-res">128</b></div>
+          <div class="duel-wp-icon" id="duel-wp-icon">⌖</div>
+        </div>
+        <div class="duel-scoreboard">
+          <div class="duel-score-side"><b id="duel-score-self">0</b></div>
+          <div class="duel-score-mid">
+            <div class="duel-round-label" id="duel-round-label">第1局 · 狙击枪</div>
+            <div class="duel-round-timer" id="duel-round-timer">1:30</div>
+            <div class="duel-round-pips" id="duel-round-pips"></div>
+            <div class="duel-foe-state"><i class="duel-foe-dot atk" id="duel-foe-dot"></i><span id="duel-foe-state">正面进攻</span></div>
+          </div>
+          <div class="duel-score-side foe"><b id="duel-score-foe">0</b></div>
+        </div>
+        <div class="duel-top-btns">
+          <button class="duel-tb" data-action="duel-menu">≡</button>
+          <button class="duel-tb" data-action="duel-chat">◇</button>
+          <button class="duel-tb" data-action="pause">Ⅱ</button>
+        </div>
+      </div>
+      <div class="duel-announce" id="duel-announce"></div>
+      <!-- 回合结算 / 击杀慢镜 -->
+      <div class="duel-round-result" id="duel-round-result">
+        <div class="drr-slowmo">◤ SLOW MOTION ◥</div>
+        <div class="drr-card">
+          <div class="drr-head"><span id="drr-title">本局胜利</span></div>
+          <div class="drr-kill">
+            <div class="drr-killer" id="drr-killer">你</div>
+            <div class="drr-weapon" id="drr-weapon">⌖</div>
+            <div class="drr-victim" id="drr-victim">对手</div>
+          </div>
+          <div class="drr-stats">
+            <div><b id="drr-time">0.0s</b><i>用时</i></div>
+            <div><b id="drr-hits">0/0</b><i>命中</i></div>
+            <div><b id="drr-acc">0%</b><i>命中率</i></div>
+            <div><b id="drr-dmg">0</b><i>伤害</i></div>
+          </div>
+        </div>
+      </div>
+      <div class="duel-controls">
+        <div class="duel-joy-wrap">
+          <div class="joy-stick" id="duel-joy"><div class="joy-knob" id="duel-joy-knob"></div></div>
+          <div class="duel-mini-btns">
+            <button class="duel-mini" id="duel-prev" title="上一把枪">◀</button>
+            <button class="duel-mini" id="duel-reload" title="换弹">↻</button>
+            <button class="duel-mini" id="duel-next" title="下一把枪">▶</button>
+          </div>
+        </div>
+        <div class="duel-right-btns">
+          <button class="duel-act aim" id="duel-aim" title="瞄准">⊙</button>
+          <button class="duel-act peek" id="duel-peek" title="观察">◉</button>
+          <button class="duel-act fire" id="duel-fire" title="开火">✦</button>
+          <button class="duel-act jump" id="duel-jump" title="跳跃">▲</button>
+          <button class="duel-act crouch" id="duel-crouch" title="下蹲">▼</button>
+        </div>
+      </div>
+      <div class="duel-bottom">
+        <div class="duel-hp"><span id="duel-hp-num">20</span><div class="duel-hp-bar"><div class="duel-hp-fill" id="duel-hp-fill"></div></div></div>
+        <div class="duel-slots" id="duel-slots"></div>
+      </div>
+    </div>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="joy-stick" id="joy-stick"><div class="joy-knob" id="joy-knob"></div></div>
+      <div class="mobile-btns">
+        <button class="m-btn fire" id="m-fire">开火</button>
+        <button class="m-btn reload" id="m-reload">换弹</button>
+        <button class="m-btn switch" id="m-switch">切枪</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 暂停 ============ -->
+  <div id="pause-modal" class="modal">
+    <div class="modal-box pause-box">
+      <div class="modal-head"><div class="modal-title">已暂停 <span>PAUSED</span></div></div>
+      <div class="pause-btns">
+        <button class="pause-main" data-action="resume">继续游戏</button>
+        <button class="pause-sub pause-fs" data-action="fullscreen">
+          <span class="fs-ico"></span><span data-fs-label>全屏</span>
+        </button>
+        <button class="pause-sub" data-action="restart">重新开始</button>
+        <button class="pause-sub" data-action="quit">返回大厅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 结算 ============ -->
+  <section id="result-screen" class="screen">
+    <div class="result-grid"></div>
+    <div class="result-box">
+      <div class="result-title" id="result-title">胜 利</div>
+      <div class="result-en" id="result-en">VICTORY</div>
+      <div class="result-stats">
+        <div class="stat"><span>击杀</span><b id="stat-kills">0</b></div>
+        <div class="stat"><span>死亡</span><b id="stat-deaths">0</b></div>
+        <div class="stat"><span>命中率</span><b id="stat-acc">0%</b></div>
+        <div class="stat"><span>得分</span><b id="stat-score">0</b></div>
+      </div>
+      <div class="result-rank" id="result-rank">RANK UP</div>
+      <div class="result-loot" id="result-loot" style="display:none">
+        <div class="result-loot-head">带出的战利品 <b id="result-loot-value">¥0</b></div>
+        <div class="result-loot-grid" id="result-loot-grid"></div>
+      </div>
+      <div class="result-btns">
+        <button class="result-main" data-action="restart">再来一局</button>
+        <button class="result-sub" data-action="quit">返回大厅</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 赛后结算 MVP 界面（对枪） ============ -->
+  <section id="mresult-screen" class="screen">
+    <div class="mr-wrap">
+      <div class="mr-stage" id="mr-stage">
+        <div class="mr-bg mr-bg-left"></div>
+        <div class="mr-bg mr-bg-right"></div>
+        <div class="mr-watermark">BILIBILI&nbsp;STATUS&nbsp;&nbsp;&nbsp;&nbsp;BILIBILI&nbsp;STATUS&nbsp;&nbsp;&nbsp;&nbsp;BILIBILI&nbsp;STATUS</div>
+        <div class="mr-vignette"></div>
+
+        <div class="mr-head">
+          <div class="mr-title" id="mr-title">VICTORY</div>
+          <div class="mr-sub">
+            <span class="mr-flag win" id="mr-flag">胜利</span>
+            <span class="mr-mode" id="mr-mode">人机对战 · 1V1</span>
+          </div>
+        </div>
+
+        <div class="mr-score" id="mr-score-box"><b id="mr-score-self">5</b><i>:</i><b id="mr-score-foe">0</b></div>
+
+        <div class="mr-hero mr-hero-left">
+          <img class="mr-penguin" id="mr-peng-me" alt="">
+          <div class="mr-pcard">
+            <span class="mr-mvp" id="mr-me-mvp">MVP</span>
+            <span class="mr-pname" id="mr-me-name">灵俸寒心</span>
+            <span class="mr-prank" id="mr-me-rank">金</span>
+          </div>
+        </div>
+        <div class="mr-hero mr-hero-right">
+          <img class="mr-penguin foe" id="mr-peng-foe" alt="">
+          <div class="mr-pcard">
+            <span class="mr-mvp" id="mr-foe-mvp">MVP</span>
+            <span class="mr-pname" id="mr-foe-name">AI·烤土豆</span>
+            <span class="mr-prank" id="mr-foe-rank">对方</span>
+          </div>
+        </div>
+
+        <div class="mr-rating" id="mr-rating">
+          <div class="mr-rating-head">本场评分 · RATING</div>
+          <div class="mr-grade-row">
+            <span class="mr-grade" id="mr-grade">S</span>
+            <span class="mr-points"><b id="mr-points">87</b><i>/100</i></span>
+          </div>
+          <div class="mr-gtag" id="mr-gtag">统治级表现</div>
+          <div class="mr-bars" id="mr-bars"></div>
+          <div class="mr-mvpbox"><span>全场</span><b>MVP</b><span id="mr-mvpline">灵俸寒心 228伤害</span></div>
+        </div>
+
+        <div class="mr-compare" id="mr-compare"></div>
+        <div class="mr-rounds" id="mr-rounds"></div>
+        <div class="mr-xp" id="mr-xp"></div>
+
+        <div class="mr-btns">
+          <button class="mr-btn-main" data-action="restart">再来一局</button>
+          <button class="mr-btn-sub" data-action="quit">返回大厅</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/orientation.js"></script>
+<script src="js/fullscreen.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/loot.js"></script>
+<script src="js/game.js"></script>
+<script src="js/econ.js"></script>
+<script src="js/gunsmith.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/meta.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/bomb.js"></script>
+<script src="js/stash.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/center.js"></script>
+<script src="js/market.js"></script>
+<script src="js/random.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
